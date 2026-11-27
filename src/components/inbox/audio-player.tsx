@@ -34,8 +34,8 @@ function waveform(seedKey: string): number[] {
 
 /**
  * Minimal player: 28px play button, gray bars with the played part in ink,
- * tabular duration. Real uploads use an <audio> element; seed notes (no audio
- * bundled) animate the playhead only.
+ * tabular duration and a 1× / 1.5× rate toggle. Real files use an <audio>
+ * element; notes without a bundled url animate the playhead only.
  */
 export function AudioPlayer({ seedKey, fileName, durationSec, url }: AudioPlayerProps) {
   const { t } = useI18n();
@@ -44,14 +44,19 @@ export function AudioPlayer({ seedKey, fileName, durationSec, url }: AudioPlayer
   const [playing, setPlaying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [loadedDuration, setLoadedDuration] = useState<number | null>(null);
+  const [rate, setRate] = useState<1 | 1.5>(1);
   const bars = useMemo(() => waveform(seedKey), [seedKey]);
   const duration = loadedDuration ?? durationSec ?? 0;
   const simulated = !url;
 
   useEffect(() => {
+    if (audioRef.current) audioRef.current.playbackRate = rate;
+  }, [rate]);
+
+  useEffect(() => {
     if (!playing || !simulated || duration <= 0) return;
     const id = setInterval(() => {
-      const elapsed = (performance.now() - startedAtRef.current) / 1000;
+      const elapsed = ((performance.now() - startedAtRef.current) / 1000) * rate;
       if (elapsed >= duration) {
         setPlaying(false);
         setProgress(0);
@@ -60,17 +65,18 @@ export function AudioPlayer({ seedKey, fileName, durationSec, url }: AudioPlayer
       }
     }, 80);
     return () => clearInterval(id);
-  }, [playing, simulated, duration]);
+  }, [playing, simulated, duration, rate]);
 
   const toggle = () => {
     if (simulated) {
-      if (!playing) startedAtRef.current = performance.now() - progress * duration * 1000;
+      if (!playing) startedAtRef.current = performance.now() - (progress * duration * 1000) / rate;
       setPlaying((p) => !p);
       return;
     }
     const el = audioRef.current;
     if (!el) return;
     if (el.paused) {
+      el.playbackRate = rate;
       void el.play().then(
         () => setPlaying(true),
         () => setPlaying(false),
@@ -86,10 +92,20 @@ export function AudioPlayer({ seedKey, fileName, durationSec, url }: AudioPlayer
     const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     setProgress(ratio);
     if (simulated) {
-      startedAtRef.current = performance.now() - ratio * duration * 1000;
+      startedAtRef.current = performance.now() - (ratio * duration * 1000) / rate;
     } else if (audioRef.current && duration > 0) {
       audioRef.current.currentTime = ratio * duration;
     }
+  };
+
+  const toggleRate = () => {
+    const next: 1 | 1.5 = rate === 1 ? 1.5 : 1;
+    if (simulated && playing) {
+      const elapsed = progress * duration;
+      startedAtRef.current = performance.now() - (elapsed * 1000) / next;
+    }
+    setRate(next);
+    if (audioRef.current) audioRef.current.playbackRate = next;
   };
 
   const played = Math.round(progress * BAR_COUNT);
@@ -143,6 +159,15 @@ export function AudioPlayer({ seedKey, fileName, durationSec, url }: AudioPlayer
           />
         ))}
       </div>
+      <button
+        type="button"
+        onClick={toggleRate}
+        aria-label={t.detail.playbackRate}
+        title={t.detail.playbackRate}
+        className="shrink-0 rounded-[4px] px-1.5 py-0.5 text-[11px] tabular-nums text-muted transition-colors hover:bg-subtle hover:text-ink"
+      >
+        {rate === 1 ? "1×" : "1.5×"}
+      </button>
       <div className="flex shrink-0 flex-col items-end leading-tight">
         <span className="text-[12px] tabular-nums text-ink">
           {duration > 0 ? `${formatDuration(progress * duration)} / ${formatDuration(duration)}` : "—"}

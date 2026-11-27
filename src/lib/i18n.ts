@@ -123,6 +123,7 @@ const en = {
     resetEdits: "Reset to proposed",
     alertOnApprove: "Opens on the project board when approved",
     playbackPosition: "Playback position",
+    playbackRate: "Playback speed",
   },
   guardrailShort: {
     low_confidence: "Low confidence",
@@ -472,6 +473,7 @@ const es: Dictionary = {
     resetEdits: "Volver a lo propuesto",
     alertOnApprove: "Se abre en el tablero al aprobar",
     playbackPosition: "Posición de reproducción",
+    playbackRate: "Velocidad de reproducción",
   },
   guardrailShort: {
     low_confidence: "Confianza baja",

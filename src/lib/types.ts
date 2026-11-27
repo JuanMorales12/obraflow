@@ -107,6 +107,30 @@ export interface SubmissionDecision {
   applied: AppliedChange[];
 }
 
+
+export interface SubmissionAudio {
+  fileName: string;
+  /** Duration of the original (or only) recording, in seconds. */
+  durationSec: number | null;
+  /** Single-url recordings such as Quick Capture uploads (including blob URLs). */
+  url: string | null;
+  /** Locale-specific demo files. Preferred over `url` when present. */
+  urls?: { es: string; en: string };
+  /** Locale-specific durations when both recordings exist. */
+  durationSecs?: { es: number; en: number };
+}
+
+/** Pick the playable URL and duration for the active UI locale. */
+export function resolveAudio(
+  audio: SubmissionAudio,
+  locale: Locale,
+): { url: string | null; durationSec: number | null } {
+  return {
+    url: audio.urls?.[locale] ?? audio.url,
+    durationSec: audio.durationSecs?.[locale] ?? audio.durationSec,
+  };
+}
+
 export interface Submission {
   id: string;
   title: LText;
@@ -115,7 +139,7 @@ export interface Submission {
   source: "audio" | "text";
   /** Language the note was recorded in. */
   locale: Locale;
-  audio: { fileName: string; durationSec: number | null; url: string | null } | null;
+  audio: SubmissionAudio | null;
   photo: { fileName: string; meta: LText | null; url: string | null } | null;
   transcript: LText;
   changes: SubmissionChange[];

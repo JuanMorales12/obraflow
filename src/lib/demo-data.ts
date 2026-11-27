@@ -133,7 +133,13 @@ export const DEMO_SUBMISSIONS: Submission[] = [
     createdAt: "2026-11-27T13:52:00-03:00",
     source: "audio",
     locale: "es",
-    audio: { fileName: "columnas-p3-p4.m4a", durationSec: 48, url: null },
+    audio: {
+      fileName: "columnas-p3-p4.m4a",
+      durationSec: 19,
+      url: null,
+      urls: { es: "/audio/SUB-0141-es.mp3", en: "/audio/SUB-0141-en.mp3" },
+      durationSecs: { es: 19, en: 17 },
+    },
     photo: {
       fileName: "IMG_2207.JPG",
       meta: {
@@ -192,7 +198,13 @@ export const DEMO_SUBMISSIONS: Submission[] = [
     createdAt: "2026-11-27T13:01:00-03:00",
     source: "audio",
     locale: "es",
-    audio: { fileName: "mamposteria-2piso.m4a", durationSec: 72, url: null },
+    audio: {
+      fileName: "mamposteria-2piso.m4a",
+      durationSec: 27,
+      url: null,
+      urls: { es: "/audio/SUB-0142-es.mp3", en: "/audio/SUB-0142-en.mp3" },
+      durationSecs: { es: 27, en: 23 },
+    },
     photo: {
       fileName: "IMG_1842.JPG",
       meta: {
@@ -281,7 +293,13 @@ export const DEMO_SUBMISSIONS: Submission[] = [
     createdAt: "2026-11-27T11:02:00-03:00",
     source: "audio",
     locale: "es",
-    audio: { fileName: "electrica-recableado.m4a", durationSec: 36, url: null },
+    audio: {
+      fileName: "electrica-recableado.m4a",
+      durationSec: 18,
+      url: null,
+      urls: { es: "/audio/SUB-0143-es.mp3", en: "/audio/SUB-0143-en.mp3" },
+      durationSecs: { es: 18, en: 17 },
+    },
     photo: null,
     transcript: {
       es: "Juan, una mala. La inspección de la dirección de obra nos rechazó el cableado del segundo piso porque usamos sección menor en los circuitos de cocina. Hay que sacar todo y recablear. Así que la eléctrica, siendo honesto, estaría en un veinte por ciento, no en el veintiocho que certificamos. Calculo que en dos semanas lo recuperamos.",
@@ -348,7 +366,13 @@ export const DEMO_SUBMISSIONS: Submission[] = [
     createdAt: "2026-11-20T15:40:00-03:00",
     source: "audio",
     locale: "es",
-    audio: { fileName: "mamposteria-1piso.m4a", durationSec: 55, url: null },
+    audio: {
+      fileName: "mamposteria-1piso.m4a",
+      durationSec: 8,
+      url: null,
+      urls: { es: "/audio/SUB-0135-es.mp3", en: "/audio/SUB-0135-en.mp3" },
+      durationSecs: { es: 8, en: 7 },
+    },
     photo: null,
     transcript: {
       es: "Juan, cerramos toda la mampostería del primer piso y arrancamos con el segundo. Yo diría que la mampostería está en un cuarenta y dos por ciento.",
@@ -414,7 +438,13 @@ export const DEMO_SUBMISSIONS: Submission[] = [
     createdAt: "2026-11-12T09:58:00-03:00",
     source: "audio",
     locale: "es",
-    audio: { fileName: "losa-3piso.m4a", durationSec: 41, url: null },
+    audio: {
+      fileName: "losa-3piso.m4a",
+      durationSec: 10,
+      url: null,
+      urls: { es: "/audio/SUB-0131-es.mp3", en: "/audio/SUB-0131-en.mp3" },
+      durationSecs: { es: 10, en: 8 },
+    },
     photo: null,
     transcript: {
       es: "Juan, terminamos el llenado de la losa del tercer piso sin problemas, el camión llegó en horario. Con esto la estructura de hormigón queda al sesenta y cinco por ciento.",

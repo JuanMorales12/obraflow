@@ -8,7 +8,7 @@ import { budgetItemName, tx } from "@/lib/i18n";
 import { formatDuration, formatRelative } from "@/lib/format";
 import { requiresMandatoryReview } from "@/lib/ai/guardrails";
 import { liveGuardrails } from "@/lib/progress";
-import type { Submission } from "@/lib/types";
+import { resolveAudio, type Submission } from "@/lib/types";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { useDemo } from "@/components/providers/demo-store";
 import { Confidence, Dot, Kbd } from "@/components/ui/primitives";
@@ -33,9 +33,10 @@ function Row({ submission, selected, onSelect }: { submission: Submission; selec
     : submission.alerts[0]
       ? t.alertType[submission.alerts[0].type]
       : null;
+  const audioDuration = submission.audio ? resolveAudio(submission.audio, locale).durationSec : null;
   const source = [
     submission.source === "audio" ? t.inbox.sourceAudio : t.inbox.sourceText,
-    submission.audio?.durationSec ? formatDuration(submission.audio.durationSec) : null,
+    audioDuration ? formatDuration(audioDuration) : null,
     submission.photo ? t.inbox.plusPhoto : null,
   ]
     .filter(Boolean)

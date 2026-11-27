@@ -16,7 +16,7 @@ import {
   formatRelative,
 } from "@/lib/format";
 import { liveGuardrails } from "@/lib/progress";
-import type { Submission } from "@/lib/types";
+import { resolveAudio, type Submission } from "@/lib/types";
 import { useI18n } from "@/components/providers/i18n-provider";
 import { draftValues, isEdited, useDemo } from "@/components/providers/demo-store";
 import { Dot, SectionLabel, type DotTone } from "@/components/ui/primitives";
@@ -105,6 +105,7 @@ export function SubmissionDetail({ submission, rejectOpen, onOpenReject, onClose
     ...submission.alerts.flatMap((a) => (a.evidenceQuote ? [tx(a.evidenceQuote, locale)] : [])),
   ];
   const translated = typeof submission.transcript !== "string" && submission.locale !== locale;
+  const audio = submission.audio ? resolveAudio(submission.audio, locale) : null;
   const statusLabel = t.status[submission.status];
 
   const focusFirstInput = () => {
@@ -151,13 +152,13 @@ export function SubmissionDetail({ submission, rejectOpen, onOpenReject, onClose
             <SectionLabel as="h3">
               <span id="evidence-heading">{t.detail.evidence}</span>
             </SectionLabel>
-            {submission.audio ? (
+            {submission.audio && audio ? (
               <AudioPlayer
-                key={submission.id}
+                key={`${submission.id}-${locale}`}
                 seedKey={submission.id}
                 fileName={submission.audio.fileName}
-                durationSec={submission.audio.durationSec}
-                url={submission.audio.url}
+                durationSec={audio.durationSec}
+                url={audio.url}
               />
             ) : null}
 
@@ -303,10 +304,10 @@ export function SubmissionDetail({ submission, rejectOpen, onOpenReject, onClose
                 <span className="tabular-nums">{formatDateTime(submission.createdAt, locale)}</span>
               </KeyValue>
               <KeyValue label={t.detail.channel}>{channel}</KeyValue>
-              {submission.audio ? (
+              {audio ? (
                 <KeyValue label={t.detail.duration}>
                   <span className="tabular-nums">
-                    {submission.audio.durationSec !== null ? formatDuration(submission.audio.durationSec) : "—"}
+                    {audio.durationSec !== null ? formatDuration(audio.durationSec) : "—"}
                   </span>
                 </KeyValue>
               ) : null}
