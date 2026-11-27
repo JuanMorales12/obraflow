@@ -25,6 +25,7 @@ import { AudioPlayer } from "./audio-player";
 import { buildRows, ChangesTable } from "./changes-table";
 import { guardrailText } from "./guardrail-text";
 import { Transcript } from "./transcript";
+import { AiTrace } from "./ai-trace";
 
 export function statusTone(s: Submission): DotTone {
   if (s.status === "pending") return "pending";
@@ -143,6 +144,9 @@ export function SubmissionDetail({ submission, rejectOpen, onOpenReject, onClose
       </header>
 
       <div className="pane-scroll min-h-0 flex-1 overflow-y-auto">
+        <div className="mx-auto max-w-[1180px] px-6 pt-5">
+          <AiTrace key={submission.id} submission={submission} guardrails={guardrails} previous={previous} />
+        </div>
         <div className="mx-auto grid max-w-[1180px] gap-x-10 gap-y-7 px-6 py-5 min-[1500px]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] min-[1500px]:grid-rows-[auto_1fr]">
           {/* Evidence: audio + transcript (stays above the proposal when stacked) */}
           <section
