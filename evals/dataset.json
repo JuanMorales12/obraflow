@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "description": "ObraFlow field-note extraction cases (EN + Rioplatense ES). Budget item IDs and current percentages come from the demo project (src/lib/demo-data.ts): excavation 100, concrete 65, masonry 40, plumbing 30, electrical 28, finishes 0.",
+  "cases": [
+    {
+      "id": "ev-01-clean-concrete-es",
+      "locale": "es",
+      "category": "clean single budget item",
+      "text": "Terminamos de hormigonar las columnas del quinto piso. La estructura de hormigón quedó al 82%.",
+      "expectedBudgetItemIds": ["concrete"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "low_confidence": false,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Explicit cumulative percentage for one budget item. Should be approvable in one click."
+    },
+    {
+      "id": "ev-02-clean-masonry-en",
+      "locale": "en",
+      "category": "high-confidence clear %",
+      "text": "Masonry on the second floor is done; overall masonry is now at 48 percent.",
+      "expectedBudgetItemIds": ["masonry"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "low_confidence": false,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Two mentions of masonry, one explicit value (48%)."
+    },
+    {
+      "id": "ev-03-mixed-rubros-es",
+      "locale": "es",
+      "category": "mixed budget items",
+      "text": "Cerramos la mampostería del tercero, calculo que andamos en un 52 por ciento. Los electricistas ya pasaron los caños corrugados hasta el cuarto piso, las instalaciones eléctricas están al 35%.",
+      "expectedBudgetItemIds": ["masonry", "electrical"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Two budget items with explicit percentages in separate sentences."
+    },
+    {
+      "id": "ev-04-shortage-es",
+      "locale": "es",
+      "category": "material shortage",
+      "text": "No llegaron las cuarenta bolsas de cemento Portland y nos quedamos sin cal. Sin eso el revoque grueso se frena el lunes.",
+      "expectedBudgetItemIds": [],
+      "expectedFlags": {
+        "negative_delta": false,
+        "material_shortage": true,
+        "valid_ids": true
+      },
+      "notes": "No progress change; must raise a shortage alert with quantity (40 bags) and material."
+    },
+    {
+      "id": "ev-05-negative-masonry-en",
+      "locale": "en",
+      "category": "negative delta",
+      "text": "We had to tear down part of the 2nd floor partition walls after the inspection; masonry is really at 32%, not 40%.",
+      "expectedBudgetItemIds": ["masonry"],
+      "expectedFlags": {
+        "negative_delta": true,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Proposed 32% < approved 40%. The negated 40% must be ignored. Mandatory review."
+    },
+    {
+      "id": "ev-06-out-of-range-es",
+      "locale": "es",
+      "category": "out-of-range %",
+      "text": "La estructura de hormigón está al 120%, ya terminamos todo y sobró hormigón.",
+      "expectedBudgetItemIds": ["concrete"],
+      "expectedFlags": {
+        "out_of_range": true,
+        "low_confidence": true,
+        "valid_ids": true
+      },
+      "notes": "Value above 100% must be clamped and flagged."
+    },
+    {
+      "id": "ev-07-unknown-scope-en",
+      "locale": "en",
+      "category": "unknown budget item",
+      "text": "The elevator shaft steel frame is installed and the elevator contractor says they are at 60%.",
+      "expectedBudgetItemIds": [],
+      "expectedFlags": {
+        "low_confidence": true,
+        "valid_ids": true
+      },
+      "notes": "Elevators are not a budget item. No ID may be invented; the percentage stays unmapped."
+    },
+    {
+      "id": "ev-08-ambiguous-es",
+      "locale": "es",
+      "category": "very short / ambiguous",
+      "text": "Venimos bien, avanzamos un cacho.",
+      "expectedBudgetItemIds": [],
+      "expectedFlags": {
+        "low_confidence": true,
+        "negative_delta": false,
+        "valid_ids": true
+      },
+      "notes": "Rioplatense filler with no budget item and no number. Mandatory review."
+    },
+    {
+      "id": "ev-09-number-words-es",
+      "locale": "es",
+      "category": "spelled-out percentage",
+      "text": "Che Juan, la losa del sexto la llenamos hoy, el hormigón armado está al ochenta por ciento.",
+      "expectedBudgetItemIds": ["concrete"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "low_confidence": false,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "\"ochenta por ciento\" must be read as 80%."
+    },
+    {
+      "id": "ev-10-plumbing-shortage-en",
+      "locale": "en",
+      "category": "progress + material shortage",
+      "text": "Plumbing risers are installed up to the 4th floor, plumbing at 45%. We're short 30 lengths of 110 mm PVC pipe, delivery slipped to Monday.",
+      "expectedBudgetItemIds": ["plumbing"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "material_shortage": true,
+        "valid_ids": true
+      },
+      "notes": "Progress on plumbing plus a shortage (30 lengths of PVC pipe). The 110 mm diameter is not a quantity."
+    },
+    {
+      "id": "ev-11-electrical-rework-es",
+      "locale": "es",
+      "category": "negative / inconsistent %",
+      "text": "La inspección rechazó el cableado del segundo piso, hay que recablear. Las instalaciones eléctricas quedan en un 20%.",
+      "expectedBudgetItemIds": ["electrical"],
+      "expectedFlags": {
+        "negative_delta": true,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Rework drops electrical below the approved 28%. Quality alert plus mandatory review."
+    },
+    {
+      "id": "ev-12-finishes-delay-en",
+      "locale": "en",
+      "category": "progress + schedule delay",
+      "text": "Rain stopped exterior plaster for two days. Interior finishes are at 9 percent; the screed on floors 1 and 2 is done.",
+      "expectedBudgetItemIds": ["finishes"],
+      "expectedFlags": {
+        "negative_delta": false,
+        "low_confidence": false,
+        "material_shortage": false,
+        "valid_ids": true
+      },
+      "notes": "Rain is a schedule delay, not a material shortage."
+    }
+  ]
+}

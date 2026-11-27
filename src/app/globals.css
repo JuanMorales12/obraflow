@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+/*
+ * ObraFlow design tokens — 95% neutral gray, one action color (ink #111827).
+ * Status colors are reserved for real states only.
+ */
+@theme {
+  --color-ink: #111827;
+  --color-ink-hover: #030712;
+  --color-secondary: #374151;
+  --color-muted: #6b7280;
+  --color-aux: #9ca3af;
+  --color-hairline: #e5e7eb;
+  --color-subtle: #f3f4f6;
+  --color-hover: #f9fafb;
+  --color-sidebar: #f7f8f9;
+  --color-doc-canvas: #f4f5f7;
+  --color-wave: #d1d5db;
+
+  --color-pending: #d97706;
+  --color-ok: #059669;
+  --color-flag: #dc2626;
+  --color-positive: #057a55;
+  --color-negative: #dc2626;
+  --color-warn: #92400e;
+  --color-reject: #b91c1c;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-hairline);
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  label[for] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -1px;
+  }
+
+  ::selection {
+    background: #e5e7eb;
+    color: var(--color-ink);
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  /* Quiet scrollbars inside panes. */
+  .pane-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #e5e7eb transparent;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Print: only the white certificate sheet, sized for A4.                     */
+/* -------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 16mm;
+}
+
+@media print {
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  [data-print="flow"] {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  [data-print="sheet"] {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    font-size: 11px;
+  }
+
+  .print-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .print-cols-notes {
+    grid-template-columns: 140px minmax(0, 1fr) !important;
+  }
+
+  [data-print="avoid-break"] {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
